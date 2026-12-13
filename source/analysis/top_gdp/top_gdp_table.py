@@ -10,7 +10,6 @@ def Main():
     df_top_gdp = df_gdp.sort_values(by='GDP_2010', ascending=False).iloc[0:5]
     df_bottom_gdp = df_gdp.sort_values(by='GDP_2010', ascending=True).iloc[0:5]
 
-    # Panel A (highest) followed by Panel B (lowest)
     df_panels = pd.concat([df_top_gdp, df_bottom_gdp])
     WriteTable("<tab:top_gdp>", df_panels, Path(out_dir, "top_gdp.txt"))
 
