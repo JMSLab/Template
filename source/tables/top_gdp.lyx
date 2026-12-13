@@ -448,7 +448,7 @@ status open
 \begin_inset Caption Standard
 
 \begin_layout Plain Layout
-Gap between the countries with the first- and fifth-highest GDP per capita in 2010 (current US$)
+Gap between the countries with the fifth- and first-highest GDP per capita in 2010 (current US$)
 \begin_inset CommandInset label
 LatexCommand label
 name "tab:top_gdp_gap"
