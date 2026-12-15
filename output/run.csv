@@ -1,15 +1,15 @@
 filename,success,start_time,end_time
+source\analysis\gdp\gdp_table.py,1,2026-12-14 20:26:26,2026-12-14 20:26:27
+source\analysis\gdp\gdp_value.py,1,2026-12-14 20:26:24,2026-12-14 20:26:26
 source\analysis\plots\plot_gdp_educ_exp.py,1,2026-11-24 20:38:59,2026-11-24 20:39:01
 source\analysis\regressions\gdp_vs_educ_logs.m,1,2026-11-24 20:39:01,2026-11-24 20:39:28
 source\analysis\regressions\gdp_vs_educ_panel.R,1,2026-11-24 20:39:33,2026-11-24 20:39:34
-source\analysis\top_gdp\top_gdp_table.py,1,2026-12-12 19:50:02,2026-12-12 19:50:03
-source\analysis\top_gdp\top_gdp_value.py,1,2026-11-24 20:39:34,2026-11-24 20:39:35
 source\derived\wb_clean\build.py,1,2026-11-24 20:38:57,2026-11-24 20:38:58
 source\derived\wb_clean\build_panel.do,1,2026-11-24 20:39:28,2026-11-24 20:39:33
 source\derived\wb_clean\takelogs.py,1,2026-11-24 20:38:58,2026-11-24 20:38:59
-source\paper\TemplateLyx.lyx,1,2026-12-13 09:47:17,2026-12-13 09:47:42
-source\paper\TemplateTex.tex,1,2026-12-13 09:47:42,2026-12-13 09:48:01
-source\tables\top_gdp.lyx,1,2026-12-13 09:47:17,2026-12-13 09:47:17
-source\tables\top_gdp_tex.tex,1,2026-12-13 09:47:17,2026-12-13 09:47:17
+source\paper\TemplateLyx.lyx,1,2026-12-14 20:26:27,2026-12-14 20:26:48
+source\paper\TemplateTex.tex,1,2026-12-14 20:26:48,2026-12-14 20:27:08
+source\tables\gdp.lyx,1,2026-12-14 20:26:27,2026-12-14 20:26:27
+source\tables\gdp_tex.tex,1,2026-12-14 20:26:27,2026-12-14 20:26:27
 source\talk\TemplateSlidesLyx.lyx,1,2026-11-24 20:40:01,2026-11-24 20:40:18
 source\talk\TemplateSlidesTex.tex,1,2026-11-24 20:40:18,2026-11-24 20:40:30

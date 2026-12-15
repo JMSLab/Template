@@ -108,7 +108,7 @@ status open
 Countries with the highest and lowest GDP per capita in 2010 (current US$)
 \begin_inset CommandInset label
 LatexCommand label
-name "tab:top_gdp"
+name "tab:gdp"
 
 \end_inset
 
@@ -183,7 +183,7 @@ Panel A:
 \begin_inset Text
 
 \begin_layout Plain Layout
-###
+Monaco
 \end_layout
 
 \end_inset
@@ -192,7 +192,7 @@ Panel A:
 \begin_inset Text
 
 \begin_layout Plain Layout
-#4#
+150725.1941
 \end_layout
 
 \end_inset
@@ -203,7 +203,7 @@ Panel A:
 \begin_inset Text
 
 \begin_layout Plain Layout
-###
+Liechtenstein
 \end_layout
 
 \end_inset
@@ -212,7 +212,7 @@ Panel A:
 \begin_inset Text
 
 \begin_layout Plain Layout
-#4#
+141200.3800
 \end_layout
 
 \end_inset
@@ -223,7 +223,7 @@ Panel A:
 \begin_inset Text
 
 \begin_layout Plain Layout
-###
+Luxembourg
 \end_layout
 
 \end_inset
@@ -232,7 +232,7 @@ Panel A:
 \begin_inset Text
 
 \begin_layout Plain Layout
-#4#
+104965.3061
 \end_layout
 
 \end_inset
@@ -243,7 +243,7 @@ Panel A:
 \begin_inset Text
 
 \begin_layout Plain Layout
-###
+Bermuda
 \end_layout
 
 \end_inset
@@ -252,7 +252,7 @@ Panel A:
 \begin_inset Text
 
 \begin_layout Plain Layout
-#4#
+88207.3276
 \end_layout
 
 \end_inset
@@ -263,7 +263,7 @@ Panel A:
 \begin_inset Text
 
 \begin_layout Plain Layout
-###
+Norway
 \end_layout
 
 \end_inset
@@ -272,7 +272,7 @@ Panel A:
 \begin_inset Text
 
 \begin_layout Plain Layout
-#4#
+87693.7901
 \end_layout
 
 \end_inset
@@ -306,7 +306,7 @@ Panel B:
 \begin_inset Text
 
 \begin_layout Plain Layout
-###
+Burundi
 \end_layout
 
 \end_inset
@@ -315,7 +315,7 @@ Panel B:
 \begin_inset Text
 
 \begin_layout Plain Layout
-#4#
+234.2356
 \end_layout
 
 \end_inset
@@ -326,7 +326,7 @@ Panel B:
 \begin_inset Text
 
 \begin_layout Plain Layout
-###
+Congo, Dem. Rep.
 \end_layout
 
 \end_inset
@@ -335,7 +335,7 @@ Panel B:
 \begin_inset Text
 
 \begin_layout Plain Layout
-#4#
+334.0216
 \end_layout
 
 \end_inset
@@ -346,7 +346,7 @@ Panel B:
 \begin_inset Text
 
 \begin_layout Plain Layout
-###
+Ethiopia
 \end_layout
 
 \end_inset
@@ -355,7 +355,7 @@ Panel B:
 \begin_inset Text
 
 \begin_layout Plain Layout
-#4#
+341.5541
 \end_layout
 
 \end_inset
@@ -366,7 +366,7 @@ Panel B:
 \begin_inset Text
 
 \begin_layout Plain Layout
-###
+Sierra Leone
 \end_layout
 
 \end_inset
@@ -375,7 +375,7 @@ Panel B:
 \begin_inset Text
 
 \begin_layout Plain Layout
-#4#
+401.8350
 \end_layout
 
 \end_inset
@@ -386,7 +386,7 @@ Panel B:
 \begin_inset Text
 
 \begin_layout Plain Layout
-###
+Mozambique
 \end_layout
 
 \end_inset
@@ -395,7 +395,7 @@ Panel B:
 \begin_inset Text
 
 \begin_layout Plain Layout
-#4#
+471.1817
 \end_layout
 
 \end_inset
@@ -451,7 +451,7 @@ status open
 Gap between the countries with the fifth- and first-highest GDP per capita in 2010 (current US$)
 \begin_inset CommandInset label
 LatexCommand label
-name "tab:top_gdp_gap"
+name "tab:gdp_gap"
 
 \end_inset
 
@@ -503,7 +503,7 @@ Gap in 2010 GDP per capita
 \begin_inset Text
 
 \begin_layout Plain Layout
-###
+Norway - Monaco
 \end_layout
 
 \end_inset
@@ -512,7 +512,7 @@ Gap in 2010 GDP per capita
 \begin_inset Text
 
 \begin_layout Plain Layout
-#4#
+−63031.4041
 \end_layout
 
 \end_inset

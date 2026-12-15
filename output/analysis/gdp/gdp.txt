@@ -1,4 +1,4 @@
-<tab:top_gdp>
+<tab:gdp>
 Monaco	150725.194124207
 Liechtenstein	141200.380010278
 Luxembourg	104965.306078267
