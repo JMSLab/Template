@@ -22,7 +22,7 @@
 %\DeclareSymbolFont{epsilon}{OML}{ntxmi}{m}{it}
 %\DeclareMathSymbol{\epsilon}{\mathord}{epsilon}{"0F}
 
-\input{../../output/analysis/top_gdp/top_gdp}
+\input{../../output/analysis/gdp/gdp}
 
 \DeclareMathOperator{\sgn}{sgn}
 \DeclareMathOperator{\Var}{Var}
@@ -347,7 +347,7 @@ literal "true"
 \begin_layout Standard
 \begin_inset CommandInset include
 LatexCommand include
-filename "../../output/tables/top_gdp.lyx"
+filename "../../output/tables/gdp.lyx"
 literal "true"
 
 \end_inset

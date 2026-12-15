@@ -3,13 +3,15 @@ import pandas as pd
 
 def Main():
     in_dir  = Path("output/derived/wb_clean")
-    out_dir = Path("output/analysis/top_gdp")
+    out_dir = Path("output/analysis/gdp")
 
     df_gdp = pd.read_csv(in_dir / "gdp_education.csv")
+    df_gdp = df_gdp[["Country Name", "GDP_2010"]].dropna(subset=["GDP_2010"])
     df_top_gdp = df_gdp.sort_values(by='GDP_2010', ascending=False).iloc[0:5]
-    df_top_gdp = df_top_gdp[["Country Name", "GDP_2010"]]
+    df_bottom_gdp = df_gdp.sort_values(by='GDP_2010', ascending=True).iloc[0:5]
 
-    WriteTable("<tab:top_gdp>", df_top_gdp, Path(out_dir, "top_gdp.txt"))
+    df_panels = pd.concat([df_top_gdp, df_bottom_gdp])
+    WriteTable("<tab:gdp>", df_panels, Path(out_dir, "gdp.txt"))
 
 
     top_country = df_top_gdp["Country Name"].iloc[0]
@@ -20,7 +22,7 @@ def Main():
         "Gap": [df_top_gdp["GDP_2010"].iloc[4] - df_top_gdp["GDP_2010"].iloc[0]]
     })
 
-    WriteTable("<tab:top_gdp_gap>", df_diff, Path(out_dir, "top_gdp_gap.txt"))
+    WriteTable("<tab:gdp_gap>", df_diff, Path(out_dir, "gdp_gap.txt"))
 
 def WriteTable(tag, df, out):
     with open(out, "w") as outfile:

@@ -1,7 +1,12 @@
 Import('env')
 
-target = ['#output/tables/top_gdp.lyx']
-source = ['#source/tables/top_gdp.lyx',
-          '#output/analysis/top_gdp/top_gdp.txt',
-          '#output/analysis/top_gdp/top_gdp_gap.txt']
+table_data = ['#output/analysis/gdp/gdp.txt',
+              '#output/analysis/gdp/gdp_gap.txt']
+
+target = ['#output/tables/gdp.lyx']
+source = ['#source/tables/gdp_lyx.lyx'] + table_data
+env.Tablefill(target, source)
+
+target = ['#output/tables/gdp.tex']
+source = ['#source/tables/gdp_tex.tex'] + table_data
 env.Tablefill(target, source)

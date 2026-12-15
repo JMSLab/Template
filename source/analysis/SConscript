@@ -1,12 +1,13 @@
 Import('*')
 
-target = ['#output/analysis/top_gdp/top_gdp.txt']
-source = ['#source/analysis/top_gdp/top_gdp_table.py',
+target = ['#output/analysis/gdp/gdp.txt',
+          '#output/analysis/gdp/gdp_gap.txt']
+source = ['#source/analysis/gdp/gdp_table.py',
           '#output/derived/wb_clean/gdp_education.csv']
 env.Python(target, source) 
 
-target = ['#output/analysis/top_gdp/top_gdp.tex']
-source = ['#source/analysis/top_gdp/top_gdp_value.py',
+target = ['#output/analysis/gdp/gdp.tex']
+source = ['#source/analysis/gdp/gdp_value.py',
           '#output/derived/wb_clean/gdp_education.csv']
 env.Python(target, source) 
 
