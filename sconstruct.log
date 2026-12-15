@@ -1,15 +1,7 @@
-*** New build: {2026-12-14 20:26:24} ***
+*** New build: {2026-12-15 14:47:58} ***
 scons: done reading SConscript files.
 scons: Building targets ...
-build_python(["output\analysis\gdp\gdp.tex"], ["source\analysis\gdp\gdp_value.py", "output\derived\wb_clean\gdp_education.csv"])
-build_python(["output\analysis\gdp\gdp.txt", "output\analysis\gdp\gdp_gap.txt"], ["source\analysis\gdp\gdp_table.py", "output\derived\wb_clean\gdp_education.csv"])
-build_tables(["output\tables\gdp.lyx"], ["source\tables\gdp.lyx", "output\analysis\gdp\gdp.txt", "output\analysis\gdp\gdp_gap.txt"])
-source\tables\gdp.lyx filled successfully by tablefill
-build_tables(["output\tables\gdp.tex"], ["source\tables\gdp_tex.tex", "output\analysis\gdp\gdp.txt", "output\analysis\gdp\gdp_gap.txt"])
-source\tables\gdp_tex.tex filled successfully by tablefill
-build_lyx(["output\paper\TemplateLyx.pdf"], ["source\paper\TemplateLyx.lyx", "output\tables\gdp.lyx", "output\analysis\gdp\gdp.tex", "source\figures\gdp_educ.lyx", "source\paper\References.bib"])
-build_latex(["output\paper\TemplateTex.pdf"], ["source\paper\TemplateTex.tex", "output\tables\gdp.tex", "output\analysis\gdp\gdp.tex", "source\figures\gdp_educ.tex", "source\paper\References.bib"])
-Detected 2 bibliographies in source\paper\TemplateTex.tex.
-Run BibTeX foroutput\paper\TemplateTex.1.aux
-Run BibTeX foroutput\paper\TemplateTex.2.aux
+build_tables(["output\tables\gdp.lyx"], ["source\tables\gdp_lyx.lyx", "output\analysis\gdp\gdp.txt", "output\analysis\gdp\gdp_gap.txt"])
+source\tables\gdp_lyx.lyx filled successfully by tablefill
+scons: `output\paper' is up to date.
 scons: done building targets.
