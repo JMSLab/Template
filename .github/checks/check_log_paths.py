@@ -17,9 +17,9 @@ def Main():
         return 0
     if collisions:
         print("Builder scripts that write to the same log file:")
-        for log_path, locations in collisions.items():
-            print(f"\n{log_path}")
-            for script, where in locations:
+        for group in collisions:
+            print(f"\n{LogFilePath(group[0][0])}")
+            for script, where in group:
                 print(f"  {script}  ({where})")
         print("\nTo fix: rename one script in each group so their names differ by more than the extension.")
     if unresolved:
@@ -59,33 +59,31 @@ class BuilderCallVisitor(ast.NodeVisitor):
         self.generic_visit(node)
         for target in node.targets:
             if isinstance(target, ast.Name):
-                self.assignments[target.id] = node.value
+                self.assignments[target.id] = self.ResolveScript(node.value)
 
     def visit_Call(self, node):
         self.generic_visit(node)
-        if not IsBuilderCall(node):
+        source = SourceArgument(node)
+        if not IsBuilderCall(node) or source is None:
             return
         where  = f"{self.sconscript}:{node.lineno}"
-        script = self.ResolveScript(SourceArgument(node))
+        script = self.ResolveScript(source)
         if script is None:
-            self.unresolved.append((where, f"env.{node.func.attr} has no literal script path as its first source"))
+            call = f"{node.func.value.id}.{node.func.attr}"
+            self.unresolved.append((where, f"{call} has no literal script path as its first source"))
         else:
-            self.scripts.append((script, where))
+            self.scripts.append((NormalizeScript(script, self.sconscript), where))
 
-    def ResolveScript(self, node, seen=()):
-        if isinstance(node, ast.Name) and node.id in self.assignments and node.id not in seen:
-            return self.ResolveScript(self.assignments[node.id], seen + (node.id,))
+    def ResolveScript(self, node):
+        if isinstance(node, ast.Name):
+            return self.assignments.get(node.id)
         if isinstance(node, (ast.List, ast.Tuple)) and node.elts:
-            return self.ResolveScript(node.elts[0], seen)
+            return self.ResolveScript(node.elts[0])
         if isinstance(node, ast.BinOp) and isinstance(node.op, ast.Add):
-            return self.ResolveScript(node.left, seen)
+            return self.ResolveScript(node.left)
         if isinstance(node, ast.Constant) and isinstance(node.value, str):
             return node.value
         return None
-
-
-def IsBuilderCall(node):
-    return isinstance(node.func, ast.Attribute) and node.func.attr in BUILDERS
 
 
 def SourceArgument(node):
@@ -95,17 +93,29 @@ def SourceArgument(node):
     return node.args[1] if len(node.args) > 1 else None
 
 
+def IsBuilderCall(node):
+    return (isinstance(node.func, ast.Attribute)
+            and isinstance(node.func.value, ast.Name)
+            and node.func.attr in BUILDERS)
+
+
+def NormalizeScript(script, sconscript):
+    '''SCons reads '#' paths from the project root and other paths from the SConscript's folder.'''
+    script = script.replace("\\", "/")
+    if script.startswith("#"):
+        return posixpath.normpath(script.lstrip("#/"))
+    return posixpath.normpath(posixpath.join(posixpath.dirname(sconscript), script))
+
+
 def FindCollisions(scripts):
-    by_log = defaultdict(dict)
+    '''Group distinct scripts by log path, ignoring case as macOS and Windows filesystems do.'''
+    first_seen = {}
     for script, where in scripts:
-        script = NormalizeScript(script)
-        by_log[LogFilePath(script).lower()].setdefault(script, where)
-    return {LogFilePath(next(iter(located))): sorted(located.items())
-            for _, located in sorted(by_log.items()) if len(located) > 1}
-
-
-def NormalizeScript(script):
-    return posixpath.normpath(script.lstrip("#").replace("\\", "/"))
+        first_seen.setdefault(script, where)
+    groups = defaultdict(list)
+    for script, where in first_seen.items():
+        groups[LogFilePath(script).lower()].append((script, where))
+    return [sorted(group) for _, group in sorted(groups.items()) if len(group) > 1]
 
 
 def LogFilePath(script):
