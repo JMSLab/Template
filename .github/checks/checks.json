@@ -2,5 +2,6 @@
   {"name": "SCons DAG", "command": "/run-actions-dag"},
   {"name": "Newlines",  "command": "/run-actions-newlines"},
   {"name": "EPS data",  "command": "/run-actions-eps"},
-  {"name": "Log failures", "command": "/run-actions-log"}
+  {"name": "Log failures", "command": "/run-actions-log"},
+  {"name": "Log paths", "command": "/run-actions-sharedlogs"}
 ]

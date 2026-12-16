@@ -27,6 +27,7 @@
 *.synctex.gz
 *ipynb_checkpoints*
 CLAUDE.md
+/.claude
 
 # git-lfs files cannot be included in a template repository
 output/analysis/plots/gdp_educ.png
