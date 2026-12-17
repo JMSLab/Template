@@ -66,8 +66,8 @@ class BuilderCallVisitor(ast.NodeVisitor):
         source = SourceArgument(node)
         if not IsBuilderCall(node) or source is None:
             return
-        where  = f"{self.sconscript}:{node.lineno}"
-        script = self.ResolveScript(source)
+        where     = f"{self.sconscript}:{node.lineno}"
+        _, script = self.ResolveScript(source)
         if script is None:
             call = f"{node.func.value.id}.{node.func.attr}"
             self.unresolved.append((where, f"{call} has no literal script path as its first source"))
@@ -75,15 +75,21 @@ class BuilderCallVisitor(ast.NodeVisitor):
             self.scripts.append((NormalizeScript(script, self.sconscript), where))
 
     def ResolveScript(self, node):
+        '''
+        Return (kind, script): kind is "list" or "str", script is the path a builder would run.
+        `+` is followed only for lists, so a path joined from strings stays unresolved.
+        '''
         if isinstance(node, ast.Name):
-            return self.assignments.get(node.id)
+            return self.assignments.get(node.id, (None, None))
         if isinstance(node, (ast.List, ast.Tuple)) and node.elts:
-            return self.ResolveScript(node.elts[0])
+            kind, script = self.ResolveScript(node.elts[0])
+            return ("list", script if kind == "str" else None)
         if isinstance(node, ast.BinOp) and isinstance(node.op, ast.Add):
-            return self.ResolveScript(node.left)
+            kind, script = self.ResolveScript(node.left)
+            return ("list", script) if kind == "list" else (None, None)
         if isinstance(node, ast.Constant) and isinstance(node.value, str):
-            return node.value
-        return None
+            return ("str", node.value)
+        return (None, None)
 
 
 def SourceArgument(node):
