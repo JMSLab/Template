@@ -47,8 +47,6 @@ def CollectBuilderScripts(root):
 
 
 class BuilderCallVisitor(ast.NodeVisitor):
-    '''Walk an SConscript in source order, pairing each builder call with the script it runs.'''
-
     def __init__(self, sconscript):
         self.sconscript  = sconscript
         self.assignments = {}
@@ -75,10 +73,6 @@ class BuilderCallVisitor(ast.NodeVisitor):
             self.scripts.append((NormalizeScript(script, self.sconscript), where))
 
     def ResolveScript(self, node):
-        '''
-        Return (kind, script): kind is "list" or "str", script is the path a builder would run.
-        `+` is followed only for lists, so a path joined from strings stays unresolved.
-        '''
         if isinstance(node, ast.Name):
             return self.assignments.get(node.id, (None, None))
         if isinstance(node, (ast.List, ast.Tuple)) and node.elts:
@@ -106,7 +100,6 @@ def IsBuilderCall(node):
 
 
 def NormalizeScript(script, sconscript):
-    '''SCons reads '#' paths from the project root and other paths from the SConscript's folder.'''
     script = script.replace("\\", "/")
     if script.startswith("#"):
         return posixpath.normpath(script.lstrip("#/"))
@@ -114,7 +107,6 @@ def NormalizeScript(script, sconscript):
 
 
 def FindCollisions(scripts):
-    '''Group distinct scripts by log path, ignoring case as macOS and Windows filesystems do.'''
     first_seen = {}
     for script, where in scripts:
         first_seen.setdefault(script, where)
@@ -125,10 +117,6 @@ def FindCollisions(scripts):
 
 
 def LogFilePath(script):
-    '''
-    Mirror JMSLabBuilder.get_log_file_path in source/lib/JMSLab/builders/jmslab_builder.py.
-    Duplicated so this check runs without the library's dependencies; keep the two in sync.
-    '''
     if script.startswith("source/"):
         script = script[len("source/"):]
     return posixpath.join("log", posixpath.splitext(script)[0] + ".log")
