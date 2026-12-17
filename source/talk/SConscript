@@ -4,12 +4,12 @@ figure = '#output/analysis/plots/gdp_educ.eps'
 
 target = ['#output/talk/TemplateSlidesLyx.pdf',
           '#temp/TemplateSlidesLyx.handout.pdf']
-source = ['#source/talk/TemplateSlidesLyx.lyx',
+source = ['#source/talk/TemplateSlides.lyx',
           figure]
 env.Lyx(target, source)
 
 target = ['#output/talk/TemplateSlidesTex.pdf',
           '#temp/TemplateSlidesTex.handout.pdf']
-source = ['#source/talk/TemplateSlidesTex.tex',
+source = ['#source/talk/TemplateSlides.tex',
           figure]
 env.Latex(target, source)
