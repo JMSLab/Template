@@ -86,6 +86,15 @@ jobs:
           script: .github/checks/check_log_failures.py
           display: Log failures
 
+      - id: check_log_paths
+        name: Check builder scripts for shared log files
+        if: contains(fromJSON(steps.parse_commands.outputs.run), 'Log paths')
+        continue-on-error: true
+        uses: ./.github/actions/timed-check
+        with:
+          script: .github/checks/check_log_paths.py
+          display: Log paths
+
       - name: Post results
         if: always()
         env:
