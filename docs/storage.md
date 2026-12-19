@@ -3,7 +3,7 @@
 
 `/raw/`: Used for data obtained externally. Each subdirectory should have the following elements.
   * `readme.md`: Completion of [`raw_directory_readme_template.md`](./raw_directory_readme_template.md).
-  * `/docs`: Self-contained documentation sufficient (along with `readme.md`) to fully describe and document the data even without access to the original source.
+  * `/docs`: Self-contained documentation sufficient (along with `readme.md`) to fully describe and document the data even without access to the original source. Default contents include codebook, terms of use, and screenshot of download page.
   * `/orig`: Original form of data files.
   * `/data`: Lightly processed files in `orig`, with means of processing carefully described in `readme.md`.
 
