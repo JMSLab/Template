@@ -9,7 +9,7 @@ A template for research projects developed by JMSLab.
     - You will need to install the dependencies in `source/lib/requirements.txt` (including SCons). See [quick start](#quick-start) below.
 - [git](https://git-scm.com/downloads) for version control.
     - And [git-lfs](https://git-lfs.github.com/) for versioning large files.
-- [LyX](https://www.lyx.org/Download) or a TeX distribution (for example, [TeX Live](https://www.tug.org/texlive/) or [MiKTeX](https://miktex.org/)) for documents.
+- [LyX](https://www.lyx.org/Download) and a TeX distribution (for example, [TeX Live](https://www.tug.org/texlive/) or [MiKTeX](https://miktex.org/)) for documents.
 
 In addition, each project may use other specialized tools. For the working example in this template, install:
 
