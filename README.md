@@ -39,7 +39,7 @@ In addition, each project may use other specialized tools. For the working examp
 
 - _Issue folders_: When working on issue branches, you may create an issue folder at the top of the directory under version control (`./issue`).
 
-    - Code and (small) deliverables related to the issue are organized inside the issue folder. See [this example](https://github.com/JMSLab/Template/blob/05337cfa4a50ecfeda56afbdd295378d8e071a39/issue10_readme).
+    - Code and (small) deliverables related to the issue are organized inside the issue folder. See [this example](https://github.com/JMSLab/Template/tree/a756ca0b49b0eb894d2a3ff7c1b822bc9b508e61/issue).
 
     - The issue folder should be deleted after the issue is resolved and is not merged into the main branch.
 
