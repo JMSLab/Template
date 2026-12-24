@@ -9,8 +9,7 @@ A template for research projects developed by JMSLab.
     - You will need to install the dependencies in `source/lib/requirements.txt` (including SCons). See [quick start](#quick-start) below.
 - [git](https://git-scm.com/downloads) for version control.
     - And [git-lfs](https://git-lfs.github.com/) for versioning large files.
-- [LyX](https://www.lyx.org/Download) for writing documents.
-- A TeX distribution (for example, [TeX Live](https://www.tug.org/texlive/) or [MiKTeX](https://miktex.org/)) for compiling documents.
+- [LyX](https://www.lyx.org/Download) or a TeX distribution (for example, [TeX Live](https://www.tug.org/texlive/) or [MiKTeX](https://miktex.org/)) for documents.
 
 In addition, each project may use other specialized tools. For the working example in this template, install:
 
@@ -22,8 +21,6 @@ In addition, each project may use other specialized tools. For the working examp
 
 - `source/` contains source scripts and (small) raw data.
 
-    - `source/lib/` contains code shared across the project: the `JMSLab` package (SCons builders, plus helpers such as `autofill` and `tablefill`), `SaveData.py` for saving datasets, and the requirements files.
-
 - `output/` and `datastore/` should mimic the folder structure in `source/`.
 
     - For instance, the code in `source/analysis/plots/` saves output to `output/analysis/plots/`.
@@ -34,11 +31,11 @@ In addition, each project may use other specialized tools. For the working examp
 
     - Files tracked by git-lfs are ignored in `output/` because [git-lfs files are not permitted in a template repository](https://github.community/t/lfs-support-for-template-repos/122449).
 
-- `temp/` is not under version control; create the folder after cloning the repository.  `temp/` may be used by scripts to store temporary or intermediate files (though some projects may not need it).
+- `temp/` is not under version control; create the folder after cloning the repository.  `temp/` may be used by scripts to store temporary or intermediate files.
 
 - `log/` is not under version control; SCons builders write full per-script build logs there, mirroring `source/`. The root `sconstruct.log` remains the top-level build log.
 
-- `docs/` contains additional documentation on our principles, workflow, storage, and production; see [./docs/readme.md](./docs/readme.md).
+- `docs/` contains [additional documentation](./docs/readme.md).
 
 - _Issue folders_: When working on issue branches, you may create an issue folder at the top of the directory under version control (`./issue`).
 
