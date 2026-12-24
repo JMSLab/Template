@@ -6,7 +6,7 @@ from pathlib import Path
 
 
 def Main():
-    raw_dir = Path("datastore/raw/world_bank/orig")
+    in_dir  = Path("datastore/raw/world_bank/orig")
     out_dir = Path("output/derived/wb_clean")
 
     parser = argparse.ArgumentParser()
@@ -18,10 +18,10 @@ def Main():
     if mode == "dev":
         config.update(config.pop("dev", {}))
 
-    df = PrepareData(raw_dir, config.get("nrows"))
+    df = PrepareData(in_dir, config.get("nrows"))
     SaveData(
         df=df,
-        keys=["Country Name"],
+        keys=["countryname"],
         out_file=out_dir / "gdp_education.csv",
         log_file=out_dir / "gdp_education.log",
         append=False,
@@ -29,22 +29,22 @@ def Main():
     )
 
 
-def PrepareData(infolder, nrows):
+def PrepareData(in_dir, nrows):
     gdp_df = pd.read_csv(
-        infolder / "API_NY.GDP.PCAP.CD_DS2_en_csv_v2_1740213.csv", header=2, nrows=nrows
+        in_dir / "API_NY.GDP.PCAP.CD_DS2_en_csv_v2_1740213.csv", header=2, nrows=nrows
     )
 
     gdp_df = gdp_df[["Country Name", "2010"]]
-    gdp_df.rename(columns={"2010": "GDP_2010"}, inplace=True)
+    gdp_df.rename(columns={"Country Name": "countryname", "2010": "gdp_2010"}, inplace=True)
 
     educ_df = pd.read_csv(
-        infolder / "API_SE.XPD.TOTL.GD.ZS_DS2_en_csv_v2_1740282.csv", header=2, nrows=nrows
+        in_dir / "API_SE.XPD.TOTL.GD.ZS_DS2_en_csv_v2_1740282.csv", header=2, nrows=nrows
     )
 
     educ_df = educ_df[["Country Name", "2010"]]
-    educ_df.rename(columns={"2010": "Education_Exp_2010"}, inplace=True)
+    educ_df.rename(columns={"Country Name": "countryname", "2010": "education_exp_2010"}, inplace=True)
 
-    gdp_and_educ = pd.merge(gdp_df, educ_df, on=["Country Name"])
+    gdp_and_educ = pd.merge(gdp_df, educ_df, on=["countryname"])
 
     return gdp_and_educ
 

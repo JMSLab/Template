@@ -1,4 +1,4 @@
-Import('env')
+Import('*')
 
 table_data = ['#output/analysis/gdp/gdp.txt',
               '#output/analysis/gdp/gdp_gap.txt']

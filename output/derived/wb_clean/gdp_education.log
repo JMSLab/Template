@@ -2,10 +2,10 @@ File: output/derived/wb_clean/gdp_education.csv
 
 MD5 hash: 69ba5657a667386884b059fea08a57a3
 
-Keys: Country Name 
+Keys: countryname 
 
                        type count unique        mean         std      min        50%          max
-Country Name         object   264    264                                                         
-GDP_2010            float64   252         14,626.469  21,914.825  234.236  5,436.698  150,725.194
-Education_Exp_2010  float64   164              4.540       1.768    1.118      4.487       12.837
+countryname          object   264    264                                                         
+gdp_2010            float64   252         14,626.469  21,914.825  234.236  5,436.698  150,725.194
+education_exp_2010  float64   164              4.540       1.768    1.118      4.487       12.837
 
