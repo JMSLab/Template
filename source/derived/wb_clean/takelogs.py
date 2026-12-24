@@ -23,9 +23,8 @@ def Main():
 def TakeLogs(in_dir):
     gdp_and_educ = pd.read_csv(in_dir / "gdp_education.csv")
 
-    gdp_and_educ["log_gdp_2010"] = np.log(gdp_and_educ["GDP_2010"])
-    gdp_and_educ["log_education_exp_2010"] = np.log(gdp_and_educ["Education_Exp_2010"])
-    gdp_and_educ.columns = gdp_and_educ.columns.str.replace(" ", "").str.lower()
+    gdp_and_educ["log_gdp_2010"] = np.log(gdp_and_educ["gdp_2010"])
+    gdp_and_educ["log_education_exp_2010"] = np.log(gdp_and_educ["education_exp_2010"])
 
     return gdp_and_educ
 

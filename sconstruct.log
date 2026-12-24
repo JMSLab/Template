@@ -1,16 +1,8 @@
-*** New build: {2026-12-24 14:38:21} ***
+*** New build: {2026-12-24 16:33:05} ***
 scons: done reading SConscript files.
 scons: Building targets ...
 build_python(["output\derived\wb_clean\gdp_education.csv", "output\derived\wb_clean\gdp_education.log"], ["source\derived\wb_clean\build.py", "source\lib\SaveData.py", "source\derived\wb_clean\wb_clean.toml", 'full', "datastore\raw\world_bank\orig\API_NY.GDP.PCAP.CD_DS2_en_csv_v2_1740213.csv", "datastore\raw\world_bank\orig\API_SE.XPD.TOTL.GD.ZS_DS2_en_csv_v2_1740282.csv"])
 build_python(["output\analysis\gdp\gdp.tex"], ["source\analysis\gdp\gdp_value.py", "output\derived\wb_clean\gdp_education.csv"])
 build_python(["output\analysis\gdp\gdp.txt", "output\analysis\gdp\gdp_gap.txt"], ["source\analysis\gdp\gdp_table.py", "output\derived\wb_clean\gdp_education.csv"])
 build_python(["output\derived\wb_clean\gdp_education_logs.csv", "output\derived\wb_clean\gdp_education_logs.log"], ["source\derived\wb_clean\takelogs.py", "source\lib\SaveData.py", "output\derived\wb_clean\gdp_education.csv"])
-build_python(["output\analysis\plots\gdp_educ.eps", "output\analysis\plots\gdp_educ.png"], ["source\analysis\plots\plot_gdp_educ_exp.py", "output\derived\wb_clean\gdp_education_logs.csv"])
-build_stata(["output\derived\wb_clean\gdp_education_panel.csv"], ["source\derived\wb_clean\build_panel.do", "datastore\raw\world_bank\orig\API_NY.GDP.PCAP.CD_DS2_en_csv_v2_1740213.csv", "datastore\raw\world_bank\orig\API_SE.XPD.TOTL.GD.ZS_DS2_en_csv_v2_1740282.csv"])
-build_r(["output\analysis\regressions\gdp_vs_educ_panel.txt"], ["source\analysis\regressions\gdp_vs_educ_panel.R", "output\derived\wb_clean\gdp_education_panel.csv"])
-build_latex(["output\paper\TemplateTex.pdf"], ["source\paper\TemplateTex.tex", "output\tables\gdp.tex", "output\analysis\gdp\gdp.tex", "source\figures\gdp_educ.tex", "source\paper\References.bib"])
-Detected 2 bibliographies in source\paper\TemplateTex.tex.
-Run BibTeX foroutput\paper\TemplateTex.1.aux
-Run BibTeX foroutput\paper\TemplateTex.2.aux
-build_latex(["output\talk\TemplateSlidesTex.pdf", "temp\TemplateSlidesTex.handout.pdf"], ["source\talk\TemplateSlidesTex.tex", "output\analysis\plots\gdp_educ.eps"])
 scons: done building targets.

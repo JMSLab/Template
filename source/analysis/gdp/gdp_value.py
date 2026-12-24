@@ -7,7 +7,7 @@ def Main():
     out_dir = Path("output/analysis/gdp")
 
     df = pd.read_csv(in_dir / "gdp_education.csv")
-    top_gdp_value = df["GDP_2010"].sort_values(ascending=False).iloc[0]
+    top_gdp_value = df["gdp_2010"].sort_values(ascending=False).iloc[0]
 
     AutoFill({"TopGDPValue": top_gdp_value}, out_dir / "gdp.tex", "{:,.0f}")
 
