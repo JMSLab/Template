@@ -5,22 +5,23 @@ from pathlib import Path
 
 
 def Main():
-    data_dir = Path("output/derived/wb_clean")
+    in_dir  = Path("output/derived/wb_clean")
+    out_dir = Path("output/derived/wb_clean")
 
-    log_df = TakeLogs(data_dir)
+    log_df = TakeLogs(in_dir)
 
     SaveData(
         df=log_df,
         keys=["countryname"],
-        out_file=data_dir / "gdp_education_logs.csv",
-        log_file=data_dir / "gdp_education_logs.log",
+        out_file=out_dir / "gdp_education_logs.csv",
+        log_file=out_dir / "gdp_education_logs.log",
         append=False,
         sortbykey=True,
     )
 
 
-def TakeLogs(data_dir):
-    gdp_and_educ = pd.read_csv(data_dir / "gdp_education.csv")
+def TakeLogs(in_dir):
+    gdp_and_educ = pd.read_csv(in_dir / "gdp_education.csv")
 
     gdp_and_educ["log_gdp_2010"] = np.log(gdp_and_educ["GDP_2010"])
     gdp_and_educ["log_education_exp_2010"] = np.log(gdp_and_educ["Education_Exp_2010"])

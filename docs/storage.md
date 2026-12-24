@@ -7,7 +7,7 @@
   * `/orig`: Original form of data files.
   * `/data`: Lightly processed files in `orig`, with means of processing carefully described in `readme.md`.
 
-`/derived/`: Used for data processed in the repository, saved using `save_data`.
+`/derived/`: Used for data processed in the repository, saved using `SaveData`.
 
 ### File types and sizes
 
@@ -21,7 +21,7 @@
 
 ### Working with the datastore
 
-Make a juncture link from the local copy of datastore a 'datastore' folder under the git repository, e.g. in Windows:
+Link a `datastore` folder at the root of the git repository to the local copy of the datastore, e.g. in Windows:
 
 `mklink /J <repository location>\datastore\ <datastore location>`
 

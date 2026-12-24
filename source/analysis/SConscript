@@ -4,12 +4,12 @@ target = ['#output/analysis/gdp/gdp.txt',
           '#output/analysis/gdp/gdp_gap.txt']
 source = ['#source/analysis/gdp/gdp_table.py',
           '#output/derived/wb_clean/gdp_education.csv']
-env.Python(target, source) 
+env.Python(target, source)
 
 target = ['#output/analysis/gdp/gdp.tex']
 source = ['#source/analysis/gdp/gdp_value.py',
           '#output/derived/wb_clean/gdp_education.csv']
-env.Python(target, source) 
+env.Python(target, source)
 
 target = ['#output/analysis/plots/gdp_educ.eps',
           '#output/analysis/plots/gdp_educ.png']
@@ -17,8 +17,7 @@ source = ['#source/analysis/plots/plot_gdp_educ_exp.py',
           '#output/derived/wb_clean/gdp_education_logs.csv']
 env.Python(target, source)
 
-
-if mode == "full":
+if mode == 'full':
     target = ['#output/analysis/regressions/gdp_vs_educ_logs_2010.txt']
     source = ['#source/analysis/regressions/gdp_vs_educ_logs.m',
               '#output/derived/wb_clean/gdp_education_logs.csv']

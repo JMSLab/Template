@@ -6,7 +6,7 @@ Here we'll consider a hypothetical example where:
 
 - A script named `inflation_plots.R` in `source/analysis/plots` takes monthly inflation data 
 for Germany, France, and Turkey for the years 1980, 1990, 2000, 2010, and 2020 from 
-`datastore/raw/inflation`, and outputs monthly time-series plots for each country-year to `output/analsis/plots`.
+`datastore/raw/inflation`, and outputs monthly time-series plots for each country-year to `output/analysis/plots`.
 - Assume that the names of the raw files have the form `countrycode_year.csv` (e.g. `FR_1990.csv`) and
 output files have the form `countrycode_year.png` and `countrycode_year.eps`. 
 

@@ -1,15 +1,15 @@
 Main <- function() {
-  instub  <- "output/derived/wb_clean"
-  outstub <- "output/analysis/regressions"
+  in_dir  <- "output/derived/wb_clean"
+  out_dir <- "output/analysis/regressions"
 
-  panel <- read.csv(file.path(instub, "gdp_education_panel.csv"))
+  panel <- read.csv(file.path(in_dir, "gdp_education_panel.csv"))
   panel <- panel[!is.na(panel$gdp) & !is.na(panel$educ_exp), ]
   panel$year        <- factor(panel$year)
   panel$countrycode <- factor(panel$countrycode)
 
   model <- lm(gdp ~ educ_exp + year + countrycode, data = panel)
 
-  WriteResults(model, panel, file.path(outstub, "gdp_vs_educ_panel.txt"))
+  WriteResults(model, panel, file.path(out_dir, "gdp_vs_educ_panel.txt"))
 }
 
 

@@ -4,7 +4,6 @@ import sys
 import atexit
 import source.lib.JMSLab as jms
 
-sys.path.append('config')
 sys.dont_write_bytecode = True # Don't write .pyc files
 
 AddOption('--mode', dest='mode', type='string', default='full')

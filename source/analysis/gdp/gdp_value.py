@@ -3,14 +3,14 @@ import pandas as pd
 from source.lib.JMSLab.autofill import AutoFill
 
 def Main():
-    instub  = Path("output/derived/wb_clean")
-    outstub = Path("output/analysis/gdp")
+    in_dir  = Path("output/derived/wb_clean")
+    out_dir = Path("output/analysis/gdp")
 
-    df = pd.read_csv(instub / "gdp_education.csv")
-    top_gdp_value = df['GDP_2010'].sort_values(ascending=False).iloc[0]
+    df = pd.read_csv(in_dir / "gdp_education.csv")
+    top_gdp_value = df["GDP_2010"].sort_values(ascending=False).iloc[0]
 
-    AutoFill({"TopGDPValue": top_gdp_value}, outstub / "gdp.tex", "{:,.0f}")
+    AutoFill({"TopGDPValue": top_gdp_value}, out_dir / "gdp.tex", "{:,.0f}")
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     Main()

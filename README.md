@@ -10,6 +10,7 @@ A template for research projects developed by JMSLab.
 - [git](https://git-scm.com/downloads) for version control.
     - And [git-lfs](https://git-lfs.github.com/) for versioning large files.
 - [LyX](https://www.lyx.org/Download) for writing documents.
+- A TeX distribution (for example, [TeX Live](https://www.tug.org/texlive/) or [MiKTeX](https://miktex.org/)) for compiling documents.
 
 In addition, each project may use other specialized tools. For the working example in this template, install:
 
@@ -21,6 +22,8 @@ In addition, each project may use other specialized tools. For the working examp
 
 - `source/` contains source scripts and (small) raw data.
 
+    - `source/lib/` contains code shared across the project: the `JMSLab` package (SCons builders, plus helpers such as `autofill` and `tablefill`), `SaveData.py` for saving datasets, and the requirements files.
+
 - `output/` and `datastore/` should mimic the folder structure in `source/`.
 
     - For instance, the code in `source/analysis/plots/` saves output to `output/analysis/plots/`.
@@ -28,14 +31,16 @@ In addition, each project may use other specialized tools. For the working examp
     - `datastore/` is not under version control; a project's large files are stored here. See [here](https://drive.google.com/drive/folders/1b3UeaAYbtOk67qyniBGLLqkVIHE4xSvy?usp=sharing) for an example designed to work with this template.
 
     - With the exception of large raw files, every file in these folders is produced by `source/`.
-	
-	- Files tracked by git-lfs are ignored in `output/` because [git-lfs files are not permitted in a template repository](https://github.community/t/lfs-support-for-template-repos/122449).
 
-- `temp/` is not under version control; create the folder after cloning the repository.  `temp/` may used by scripts to store temporary or intermediate files (though some projects may not need it).
+    - Files tracked by git-lfs are ignored in `output/` because [git-lfs files are not permitted in a template repository](https://github.community/t/lfs-support-for-template-repos/122449).
+
+- `temp/` is not under version control; create the folder after cloning the repository.  `temp/` may be used by scripts to store temporary or intermediate files (though some projects may not need it).
 
 - `log/` is not under version control; SCons builders write full per-script build logs there, mirroring `source/`. The root `sconstruct.log` remains the top-level build log.
 
-- _Issue folders_: When working on issue branches, you may create an issue folder at the top of the directory under version control (e.g. `./issue1_short_task_name`).
+- `docs/` contains additional documentation on our principles, workflow, storage, and production; see [./docs/readme.md](./docs/readme.md).
+
+- _Issue folders_: When working on issue branches, you may create an issue folder at the top of the directory under version control (`./issue`).
 
     - Code and (small) deliverables related to the issue are organized inside the issue folder. See [this example](https://github.com/JMSLab/Template/blob/05337cfa4a50ecfeda56afbdd295378d8e071a39/issue10_readme).
 
@@ -52,7 +57,7 @@ In addition, each project may use other specialized tools. For the working examp
     cd ProjectName
     ```
 
-2. Create a symbolic link called `datastore` to _a local copy_ the project's datastore, if one exists for the project (e.g. a Dropbox or Google Drive folder).
+2. Create a symbolic link called `datastore` to _a local copy_ of the project's datastore, if one exists for the project (e.g. a Dropbox or Google Drive folder).
 
     - Do _not_ link a "live" copy of the datastore (i.e. one that is synchronized to the internet). Work with a local, off-line copy before modifying the live copy;  otherwise the data may get unintentionally overwritten for everyone using the datastore.
 
