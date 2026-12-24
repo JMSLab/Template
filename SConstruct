@@ -24,7 +24,7 @@ env = Environment(ENV = {'PATH' : os.environ['PATH']},
 env.Decider('MD5-timestamp') # Only computes hash if time-stamp changed
 Export('env', 'mode')
 
-jms.start_log('develop', '')
+jms.start_log('develop')
 jms.clean_orphaned_logs()
 atexit.register(jms.write_run_csv_from_log_dir)
 
